@@ -1,0 +1,11 @@
+# Python
+__pycache__/
+*.pyc
+env/
+venv/
+
+# Firebase secret
+firebase-key.json
+
+# VS Code
+.vscode/

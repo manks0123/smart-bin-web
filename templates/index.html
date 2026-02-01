@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Trash Dashboard</title>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jersey+15&family=Oswald:wght@200..700&family=Playwrite+VN:wght@100..400&family=Sarabun:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800&family=Sriracha&display=swap" rel="stylesheet">
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-content">
+      <div class="nav-brand">
+        <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo" class="nav-logo" onerror="this.style.display='none'">
+        <span class="nav-title">Smart Trash System</span>
+      </div>
+      <a href="/about" class="nav-link">
+        <span>📖</span>
+        <span>ที่มาของโปรเจ็ค</span>
+      </a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <div class="header-logo-container">
+        <img src="{{ url_for('static', filename='logo.png') }}" alt="Smart Trash Logo" class="header-logo" onerror="this.style.display='none'">
+      </div>
+      <h1>
+        <span>Smart Trash Dashboard</span>
+      </h1>
+      <p class="subtitle">ระบบติดตามถังขยะอัจฉริยะแบบเรียลไทม์</p>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-grid">
+      <!-- Left Column -->
+      <div class="left-column">
+        <!-- Stats Overview -->
+        <div class="stats-overview">
+          <div class="stat-card">
+            <div class="stat-value" id="totalBins">0</div>
+            <div class="stat-label">ถังทั้งหมด</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="fullBins">0</div>
+            <div class="stat-label">ใกล้เต็ม</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="avgLevel">0%</div>
+            <div class="stat-label">ระดับเฉลี่ย</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="lastUpdate">-</div>
+            <div class="stat-label">อัปเดต</div>
+          </div>
+        </div>
+
+        <!-- Bins Section -->
+        <div class="bins-section">
+          <h2 class="section-title">📍 รายการถังขยะ</h2>
+          <div id="bins" class="bins"></div>
+        </div>
+      </div>
+
+      <!-- Right Column -->
+      <div class="right-column">
+        <h2 class="section-title">📊 สถิติขยะ</h2>
+        <div class="chart-container">
+          <canvas id="barChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>🗑️ Smart Trash System</h3>
+        <p>ระบบจัดการขยะอัจฉริยะเพื่อสิ่งแวดล้อมที่ดีกว่า</p>
+        <p>พัฒนาด้วย IoT และ AI Technology</p>
+      </div>
+      <div class="footer-section">
+        <h3>📞 ติดต่อเรา</h3>
+        <p>📧 Email: smarttrash@example.com</p>
+        <p>📱 Tel: 02-XXX-XXXX</p>
+        <p>🏢 Location: Bangkok, Thailand</p>
+      </div>
+      <div class="footer-section">
+        <h3>🔗 ลิงก์ด่วน</h3>
+        <p><a href="/dashboard">📊 Dashboard</a></p>
+        <p><a href="/about">📖 เกี่ยวกับโปรเจ็ค</a></p>
+        <p><a href="/">🏠 หน้าหลัก</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Smart Trash System. All rights reserved. | Made with ❤️ for a better environment</p>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
