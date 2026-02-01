@@ -9,3 +9,5 @@ firebase-key.json
 
 # VS Code
 .vscode/
+.env
+

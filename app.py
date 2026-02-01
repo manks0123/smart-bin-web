@@ -2,6 +2,9 @@ from flask import Flask, request, jsonify, render_template
 import requests
 import firebase_admin
 from firebase_admin import credentials, firestore
+from dotenv import load_dotenv
+
+
 
 app = Flask(__name__)
 
@@ -17,8 +20,11 @@ db = firestore.client()
 # ===============================
 # LINE Messaging API Config
 # ===============================
-LINE_TOKEN = "Gnk2i0pTsJVeh/mUBz/FXQrfYIi4vA8vruowA3vMJXXpFl/f54AjSXHmGotHWE5FqKn1lWMIjl9+nbkS8jLhOpw/L7qcWrE5dMMBWwpxGUpE0i2Ar7Yv37SiYuPgJ5qSPpNMFR0GKjN+D+b0ETPFZQdB04t89/1O/w1cDnyilFU="
-USER_ID = "Ua6a3bf4f1ec8d20372bc3fc9f1b5743a"
+load_dotenv()
+import os
+LINE_TOKEN = os.getenv("LINE_TOKEN")
+USER_ID = os.getenv("LINE_USER_ID")
+
 
 def send_line_message(message):
     url = "https://api.line.me/v2/bot/message/push"
